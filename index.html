@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JackyJackWriters | Academic Writing & Research Support</title>
+<meta name="description" content="Academic writing and research support for nursing, business, psychology, engineering and computer science students. Submit assignments, track progress, and manage projects through a client portal."/>
+<style>
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --text:#1f2937;
+  --muted:#5b6472;
+  --primary:#1f8f53;
+  --primary-dark:#167143;
+  --primary-soft:#eaf7ef;
+  --border:#e5e7eb;
+  --shadow:0 10px 30px rgba(15,23,42,.06);
+  --radius:16px;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:var(--max);margin:auto;padding:0 20px}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.brand-badge{width:40px;height:40px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;box-shadow:var(--shadow)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links a{font-size:14px;color:var(--muted)}
+.hero{padding:72px 0 48px;background:linear-gradient(180deg,#ffffff 0%,#f6f8fb 100%)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+.hero h1{font-size:clamp(2.4rem,4.4vw,4rem);line-height:1.05;letter-spacing:-1.5px;margin:0 0 14px}
+.hero p{font-size:1.05rem;line-height:1.75;color:var(--muted);max-width:720px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--primary-soft);color:var(--primary-dark);padding:8px 12px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:16px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 18px;border-radius:12px;font-weight:700;border:1px solid transparent;transition:.2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-secondary{background:#fff;border-color:var(--border);color:var(--text)}
+.section{padding:64px 0}
+.section-head{margin-bottom:22px}
+.section-head h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:0 0 10px}
+.section-head p{color:var(--muted);margin:0;line-height:1.7}
+.grid{display:grid;gap:20px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 10px;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);line-height:1.7}
+.price{font-size:1.9rem;font-weight:800;margin:14px 0 10px}
+.list{margin:14px 0 0;padding-left:18px;color:var(--muted);line-height:1.8}
+.highlight{border:2px solid var(--primary);position:relative}
+.highlight::before{content:"Most Popular";position:absolute;top:14px;right:14px;background:var(--primary-soft);color:var(--primary-dark);font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px}
+.portal-box{background:linear-gradient(135deg,#eef8f2 0%,#ffffff 100%)}
+.portal-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.mini{background:#fff;border:1px solid var(--border);padding:16px;border-radius:14px}
+.mini strong{display:block;font-size:15px;margin-bottom:6px}
+.status-row{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:12px;color:var(--muted);font-size:14px}
+.progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar{height:100%;width:68%;background:linear-gradient(90deg,var(--primary),#39b96f)}
+.process-step{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start}
+.process-num{width:46px;height:46px;border-radius:14px;background:var(--primary-soft);color:var(--primary-dark);display:grid;place-items:center;font-weight:800}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.tag{padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--muted);font-size:14px}
+.banner{padding:22px;border-radius:18px;background:var(--primary);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.banner p{margin:0;color:rgba(255,255,255,.9)}
+.form-mock .row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.input{padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--muted);font-size:14px}
+.full{grid-column:1 / -1}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.footer{padding:42px 0;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+@media (max-width:980px){
+  .hero-grid,.grid-4,.grid-3,.grid-2,.form-mock .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand">
+      <div class="brand-badge">J</div>
+      <div>
+        <div>JackyJackWriters</div>
+        <div style="font-size:13px;color:var(--muted);font-weight:600">Academic Writing & Research Support</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#resources">Resources</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#services">Services</a>
+      <a href="#onboarding">How It Works</a>
+      <a href="#portal">Client Portal</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#payments">Payments</a>
+      <a href="#discord">Discord</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="pill">High-demand university programs • client tracking portal</div>
+      <h1>Academic writing and research support for serious students.</h1>
+      <p>Specialized support for nursing, business, psychology, engineering, and computer science students. Submit your project, receive a quote, pay securely, and track every stage through a client portal.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#submit">Submit Assignment</a>
+        <a class="btn btn-secondary" href="#portal">Track Your Project</a>
+      </div>
+      <div class="tag-wrap">
+        <span class="tag">Ethical support only</span>
+        <span class="tag">Paper audits</span>
+        <span class="tag">Editing & feedback</span>
+        <span class="tag">Thesis support</span>
+      </div>
+    </div>
+    <div class="card portal-box">
+      <h3>Client dashboard preview</h3>
+      <p>Each client can track their project status, upload files, check payment status, and receive completion updates in one place.</p>
+      <div class="portal-stat">
+        <div class="mini"><strong>Project</strong><span>Nursing case study</span></div>
+        <div class="mini"><strong>Deadline</strong><span>May 15</span></div>
+        <div class="mini"><strong>Status</strong><span>In Progress</span></div>
+      </div>
+      <div class="status-row"><span>Progress</span><span>68%</span></div>
+      <div class="progress"><div class="bar"></div></div>
+      <p class="note">Stages: Submitted → Under Review → In Progress → Revision → Completed</p>
+    </div>
+  </div>
+</section>
+
+<section id="subjects" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Subject-focused support</h2>
+      <p>Positioned around the subjects with the highest assignment volume and strongest market demand.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><h3>Nursing & Healthcare</h3><p>Care plans, clinical reflections, evidence-based practice reports, healthcare research papers, and case studies.</p></div>
+      <div class="card"><h3>Business, MBA & Finance</h3><p>Case analyses, strategy reports, financial analysis, marketing papers, MBA assignments, and business research writing.</p></div>
+      <div class="card"><h3>Psychology & Social Sciences</h3><p>APA papers, literature reviews, experimental reports, theory analysis, and research methods assignments.</p></div>
+      <div class="card"><h3>Engineering</h3><p>Lab reports, design project reports, experiment write-ups, technical analysis, and capstone documentation.</p></div>
+      <div class="card"><h3>Computer Science & IT</h3><p>Technical reports, project documentation, system write-ups, research papers, and software documentation support.</p></div>
+      <div class="card"><h3>Advanced Academic Projects</h3><p>Research proposals, literature reviews, thesis chapters, dissertations, and graduate seminar papers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Service model</h2>
+      <p>A three-tier structure designed to convert first-time visitors, increase average order value, and support repeat clients.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Paper Audit</h3>
+        <p>Best first purchase. A quick professional review that flags the main issues before submission.</p>
+        <div class="price">$19</div>
+        <ul class="list">
+          <li>Thesis and structure review</li>
+          <li>Top improvement notes</li>
+          <li>Citation consistency check</li>
+          <li>Recommended next step</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <h3>Essay & Research Editing</h3>
+        <p>Main revenue offer for essays, reports, research papers, and assignment-based academic work.</p>
+        <div class="price">$60–$200</div>
+        <ul class="list">
+          <li>Clarity and grammar edits</li>
+          <li>Academic tone improvement</li>
+          <li>Flow and structure support</li>
+          <li>Formatting review</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Thesis & Dissertation Editing</h3>
+        <p>Higher-value support for students working on longer research-based academic projects.</p>
+        <div class="price">$350–$900</div>
+        <ul class="list">
+          <li>Chapter-level review</li>
+          <li>Literature review feedback</li>
+          <li>Formatting and citation support</li>
+          <li>Detailed revision notes</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="onboarding" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Onboarding process</h2>
+      <p>The website now reflects a full client journey from discovery to delivery.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <div class="process-step">
+          <div class="process-num">1</div>
+          <div><h3>Discovery</h3><p>Students find the brand through TikTok, Instagram, Reddit, or search, then visit the website.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="process-step">
+          <div class="process-num">2</div>
+          <div><h3>Submission</h3><p>The client submits assignment details through a structured intake form with subject, deadline, files, and instructions.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="process-step">
+          <div class="process-num">3</div>
+          <div><h3>Quote & Review</h3><p>Admin reviews the request, confirms the price range, delivery timeline, and scope of support.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="process-step">
+          <div class="process-num">4</div>
+          <div><h3>Deposit Payment</h3><p>The client pays to confirm the project. Recommended model: 50% deposit before work begins.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="process-step">
+          <div class="process-num">5</div>
+          <div><h3>Project Tracking</h3><p>The client logs into the portal and tracks status, updates, files, and revision notes.</p></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="process-step">
+          <div class="process-num">6</div>
+          <div><h3>Delivery & Revision</h3><p>Completed files are uploaded to the portal. One or two revisions can be included depending on package.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="submit" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Assignment submission</h2>
+      <p>This section mirrors the onboarding form fields you should use in Tally, Typeform, or your future SaaS build.</p>
+    </div>
+    <div class="card form-mock">
+      <div class="row">
+        <div class="input">Full name</div>
+        <div class="input">Email address</div>
+      </div>
+      <div class="row">
+        <div class="input">University</div>
+        <div class="input">Subject</div>
+      </div>
+      <div class="row">
+        <div class="input">Assignment type</div>
+        <div class="input">Deadline</div>
+      </div>
+      <div class="row">
+        <div class="input">Word count</div>
+        <div class="input">Service needed</div>
+      </div>
+      <div class="row">
+        <div class="input full">Instructions / project details</div>
+      </div>
+      <div class="row">
+        <div class="input full">File upload field</div>
+      </div>
+      <a class="btn btn-primary" href="#contact">Connect real form</a>
+      <p class="note">Recommended fields: name, email, university, subject, assignment type, word count, deadline, instructions, upload file.</p>
+    </div>
+  </div>
+</section>
+
+<section id="portal" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Client portal and admin workflow</h2>
+      <p>Built as a simple SaaS-style experience first, with room to expand later.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Client dashboard</h3>
+        <ul class="list">
+          <li>Active projects</li>
+          <li>Project status and progress bar</li>
+          <li>Files uploaded</li>
+          <li>Revision notes</li>
+          <li>Payment status</li>
+          <li>Completion updates</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Admin dashboard</h3>
+        <ul class="list">
+          <li>Client name and subject</li>
+          <li>Service type and deadline</li>
+          <li>Assigned editor</li>
+          <li>Project status updates</li>
+          <li>Payment confirmation</li>
+          <li>Delivery and revision control</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resources" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Free student resources</h2>
+      <p>Add these as lead magnets to convert organic traffic from TikTok, Instagram, Reddit, and Google into email leads and first-time clients.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Essay Checklist</h3>
+        <p>A simple pre-submission checklist students can use to check thesis clarity, structure, grammar, and citations.</p>
+        <div class="actions"><a class="btn btn-primary" href="#contact">Add download link</a></div>
+      </div>
+      <div class="card">
+        <h3>Research Paper Outline</h3>
+        <p>A guided structure for introductions, literature reviews, methodology, evidence sections, and conclusions.</p>
+        <div class="actions"><a class="btn btn-primary" href="#contact">Add download link</a></div>
+      </div>
+      <div class="card">
+        <h3>APA Quick Guide</h3>
+        <p>A short resource for in-text citations, references, and common APA formatting mistakes students make.</p>
+        <div class="actions"><a class="btn btn-primary" href="#contact">Add download link</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pages" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Subject landing pages to add</h2>
+      <p>These pages will improve conversions and make the brand look more specialized and credible.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><h3>Nursing Writing Support</h3><p>Care plans, reflection papers, clinical assignments, evidence-based practice papers, and case studies.</p></div>
+      <div class="card"><h3>Business & MBA Writing Support</h3><p>Strategy reports, case analyses, finance assignments, marketing reports, and MBA coursework.</p></div>
+      <div class="card"><h3>Psychology Writing Support</h3><p>APA papers, literature reviews, research methods assignments, and experimental reports.</p></div>
+      <div class="card"><h3>Engineering Report Support</h3><p>Lab reports, technical reports, capstone project writing, and engineering documentation.</p></div>
+      <div class="card"><h3>Computer Science Writing Support</h3><p>Project reports, software documentation, research papers, and technical writing support.</p></div>
+      <div class="card"><h3>Graduate Research Support</h3><p>Research proposals, literature reviews, thesis chapters, and dissertation editing support.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Trust and testimonials</h2>
+      <p>Use real testimonials here as soon as you begin working with clients. Even a few strong reviews can significantly improve conversions.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card"><h3>Student feedback example</h3><p>“Clear feedback, organized progress tracking, and fast turnaround. The process felt professional from start to finish.”</p></div>
+      <div class="card"><h3>Graduate project example</h3><p>“The revision notes helped me understand exactly what to improve. The dashboard made everything easy to follow.”</p></div>
+      <div class="card"><h3>Research support example</h3><p>“I liked that I could submit files, track updates, and receive structured comments instead of vague feedback.”</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pricing structure</h2>
+      <p>Prices are framed to anchor value, encourage first purchases, and support premium upsells later.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card"><h3>Paper Audit</h3><div class="price">$19</div><p>Fast review and improvement guidance.</p></div>
+      <div class="card highlight"><h3>Essay Editing</h3><div class="price">$75</div><p>The strongest middle-tier conversion offer.</p></div>
+      <div class="card"><h3>Research Editing</h3><div class="price">$200</div><p>For larger assignment-based academic projects.</p></div>
+      <div class="card"><h3>Thesis Support</h3><div class="price">$500+</div><p>Advanced editing for research-heavy work.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Platform protection and anti-collusion system</h2>
+      <p>JackyJackWriters is structured as an agency platform. Client and editor communication should stay inside the platform so projects, payments, revisions, and accountability remain protected.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Internal messaging only</h3>
+        <p>Clients and editors should communicate through portal messages only. All project communication stays logged inside the platform instead of email, phone, WhatsApp, Discord, or social media.</p>
+      </div>
+      <div class="card">
+        <h3>Contact blocking rules</h3>
+        <p>Messages and uploads should be filtered for email addresses, phone numbers, social handles, Discord tags, and external payment or messaging links. Suspicious content should be flagged for admin review.</p>
+      </div>
+      <div class="card">
+        <h3>Identity shielding</h3>
+        <p>Editors should not see full client contact details, and clients should not see editor personal contact details. Only project-relevant information should be visible.</p>
+      </div>
+      <div class="card">
+        <h3>Payment through platform only</h3>
+        <p>Clients pay JackyJackWriters. Editors are paid by JackyJackWriters. This keeps quality control, trust, and project ownership inside the platform.</p>
+      </div>
+      <div class="card">
+        <h3>Editor agreement</h3>
+        <p>Every editor should agree not to contact clients outside the platform or accept direct work from platform-introduced clients. Violations should result in removal.</p>
+      </div>
+      <div class="card">
+        <h3>Client terms</h3>
+        <p>Clients should agree not to bypass the platform to work directly with editors introduced through JackyJackWriters. This should be part of onboarding and terms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="payments" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Payment method and business rules</h2>
+      <p>The site now reflects the recommended payment structure and policies we discussed.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Accepted payment methods</h3>
+        <ul class="list">
+          <li>Stripe</li>
+          <li>PayPal</li>
+          <li>Wise</li>
+        </ul>
+        <p style="margin-top:12px;color:var(--muted)">Start with Stripe and PayPal. Add other options later if needed.</p>
+      </div>
+      <div class="card">
+        <h3>Recommended payment flow</h3>
+        <ul class="list">
+          <li>Client submits request</li>
+          <li>Admin confirms quote</li>
+          <li>50% deposit to start</li>
+          <li>Remaining balance before final delivery</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Revision & refund policy</h3>
+        <ul class="list">
+          <li>1–2 revisions depending on package</li>
+          <li>Full refund before work begins</li>
+          <li>Partial refund if cancelled midway</li>
+          <li>No refund after completed delivery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="banner">
+      <div>
+        <h3 style="margin:0 0 8px">Professional positioning advantage</h3>
+        <p>Instead of relying on WhatsApp first, the brand now presents a structured subject-focused service with portal tracking, onboarding, payments, and delivery flow.</p>
+      </div>
+      <a class="btn btn-secondary" href="#contact" style="background:#fff">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="launch" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Launch today plan</h2>
+      <p>These are the practical steps to turn this website into a live MVP using mostly free tools.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Free launch stack</h3>
+        <ul class="list">
+          <li>Frontend hosting: Vercel or GitHub Pages</li>
+          <li>Authentication and database: Supabase Free</li>
+          <li>Submission forms: Tally or Typeform</li>
+          <li>Payments: Stripe or PayPal</li>
+          <li>File storage: Supabase Storage</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What can launch today</h3>
+        <ul class="list">
+          <li>Public website</li>
+          <li>Subject pages</li>
+          <li>Pricing page</li>
+          <li>Client sign up and login</li>
+          <li>Client dashboard shell</li>
+          <li>Admin dashboard shell</li>
+          <li>Assignment submission workflow</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portal-roles" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Account types and permissions</h2>
+      <p>The platform is designed for a scalable agency model with separate areas for public visitors, clients, editors, and admin.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card"><h3>Public visitor</h3><p>Sees the marketing pages, services, subjects, pricing, FAQs, and submission entry points.</p></div>
+      <div class="card"><h3>Client account</h3><p>Sees own projects, files, deadlines, messages, revision requests, and payment status.</p></div>
+      <div class="card"><h3>Editor account</h3><p>Sees assigned projects only, uploads work, leaves notes, and updates progress.</p></div>
+      <div class="card"><h3>Admin account</h3><p>Controls all clients, projects, deadlines, editor assignments, payments, and delivery workflows.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="discord" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Discord community integration</h2>
+      <p>Your Discord server should work as a public community and content funnel, not as the place where paid client-editor project communication happens.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Recommended public channels</h3>
+        <ul class="list">
+          <li>#announcements</li>
+          <li>#writing-tips</li>
+          <li>#research-help</li>
+          <li>#study-community</li>
+          <li>#free-resources</li>
+          <li>#support</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Recommended private staff channels</h3>
+        <ul class="list">
+          <li>#admin</li>
+          <li>#editor-ops</li>
+          <li>#urgent-projects</li>
+          <li>#quality-review</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid grid-3" style="margin-top:20px">
+      <div class="card">
+        <h3>What Discord is for</h3>
+        <p>Community building, writing tips, resource sharing, announcements, and top-of-funnel engagement from your social media audience.</p>
+      </div>
+      <div class="card">
+        <h3>What Discord is not for</h3>
+        <p>Direct project communication between clients and editors. Paid project work should stay inside the JackyJackWriters portal.</p>
+      </div>
+      <div class="card">
+        <h3>Recommended moderation</h3>
+        <p>Use Discord AutoMod and moderation bots like Dyno or Wick to block contact-sharing, suspicious links, spam, and attempts to move conversations off-platform.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>Server setup recommendation</h3>
+      <p>Use the Discord server as a brand community linked from the website and social profiles. Invite public traffic into the community, then direct serious assignment requests to the website submission form and client portal.</p>
+      <div class="actions"><a class="btn btn-primary" href="#submit">Submit through portal</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Community and platform rules</h2>
+      <p>These rules protect clients, editors, and the platform while keeping communication professional and accountable.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Client rules</h3>
+        <ul class="list">
+          <li>All paid project communication stays inside the portal</li>
+          <li>No direct contact requests to editors</li>
+          <li>No off-platform payment offers</li>
+          <li>Revision requests must be submitted inside the project workspace</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Editor rules</h3>
+        <ul class="list">
+          <li>No sharing personal email, phone, WhatsApp, Discord, or social handles</li>
+          <li>No accepting direct work from platform-introduced clients</li>
+          <li>All file delivery happens through the platform</li>
+          <li>Violations may result in removal and withheld payouts</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Contact and social channels</h2>
+      <p>Use these for brand trust now. You can add WhatsApp later.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Direct contact</h3>
+        <p><strong>Email:</strong> finishedworkswriters@gmail.com</p>
+        <p class="note">Recommended next step: connect this section to a real submission form, portal login, and Discord invite link.</p>
+      </div>
+      <div class="card">
+        <h3>Social links and community</h3>
+        <ul class="list">
+          <li>TikTok: @JackyJackWriters</li>
+          <li>Snapchat: Jacky Jack Writer</li>
+          <li>YouTube: youtube.com/@JackyJackWriters</li>
+          <li>Facebook: facebook.com/JackyJack</li>
+          <li>X / Twitter: @JackyJackWriters</li>
+          <li>Pinterest: pinterest.com/JackyJackWriters</li>
+          <li>Discord: Jacky Jack Writer's server</li>
+          <li>Discord use: community, resources, and announcements only</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">© JackyJackWriters — Academic Writing Support Platform</div>
+</footer>
+
+</body>
+</html>
